@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCK BRASILEIRO - A Voz da Crítica Social</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* VARIÁVEIS DE CORES E ESTILOS */
+        :root {
+            --primary: #e10600;
+            --primary-dark: #a00000;
+            --secondary: #ffcc00;
+            --dark: #121212;
+            --dark-light: #1e1e1e;
+            --gray: #333333;
+            --light: #f5f5f5;
+            --accent: #8b0000;
+        }
+
+        /* ESTILOS GLOBAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.7;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(225, 6, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.1) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER E NAVEGAÇÃO */
+        header {
+            background: linear-gradient(to bottom, var(--dark), var(--dark-light));
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--light);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(225, 6, 0, 0.4);
+        }
+
+        /* SEÇÕES DE CONTEÚDO */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* CARDS DE BANDAS */
+        .bands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .band-card {
+            background-color: var(--dark-light);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .band-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .band-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .band-content {
+            padding: 20px;
+        }
+
+        .band-content h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .band-content p {
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 50px auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--dark-light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--dark-light);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            left: -10px;
+            right: auto;
+        }
+
+        .timeline-year {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* CITAÇÕES */
+        .quote {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .quote::before,
+        .quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.2);
+            position: absolute;
+        }
+
+        .quote::before {
+            top: 10px;
+            left: 20px;
+        }
+
+        .quote::after {
+            bottom: 10px;
+            right: 20px;
+        }
+
+        .quote p {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .quote-author {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        /* LISTAS ESTILIZADAS */
+        .styled-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .styled-list li {
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: var(--dark-light);
+            border-left: 4px solid var(--primary);
+            border-radius: 0 5px 5px 0;
+            transition: transform 0.3s;
+        }
+
+        .styled-list li:hover {
+            transform: translateX(10px);
+            background-color: var(--gray);
+        }
+
+        .styled-list strong {
+            color: var(--secondary);
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-light);
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gray);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-content::after {
+                left: -10px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .bands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🎸</div>
+                    <h1>Rock <span>Brasileiro</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#introducao">Introdução</a></li>
+                        <li><a href="#abordagem">Abordagem</a></li>
+                        <li><a href="#legado">Legado</a></li>
+                        <li><a href="#influencia">Influência</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>ROCK BRASILEIRO: A VOZ DA CRÍTICA SOCIAL</h1>
+            <p>Uma jornada pela história do movimento que definiu gerações e transformou a cultura nacional</p>
+            <a href="#introducao" class="cta-button">Explorar a História</a>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <div class="container">
+        <!-- Introdução -->
+        <section id="introducao">
+            <div class="section-header">
+                <h2>Introdução</h2>
+                <p>Conheça as origens e a evolução do rock no Brasil, desde os primeiros acordes até os grandes
+                    festivais</p>
+            </div>
+
+            <p>A trajetória do rock no Brasil teve seu início na década de 1950, com adaptações de hits internacionais.
+                Exemplos marcantes são "Rock Around the Clock", gravada por Nora Ney em 1955, e "Rock and Roll em
+                Copacabana", interpretada por Cauby Peixoto em 1957. Nos anos 1960, surgiram movimentos importantes como
+                a <strong>Jovem Guarda</strong>, liderada por Roberto Carlos, Erasmo Carlos e Wanderléa, e a
+                <strong>Tropicália</strong>, que consagrou bandas como Os Mutantes e Secos e Molhados.</p>
+
+            <div class="quote">
+                <p>Os anos 1980 representaram um período de grande efervescência, com o fenômeno conhecido como "BRock"
+                </p>
+                <div class="quote-author">A Era de Ouro do Rock Nacional</div>
+            </div>
+
+            <p>O gênero seguiu se transformando na década de 1990, com a ascensão de nomes como Sepultura, Skank,
+                Raimundos e Charlie Brown Jr., e prosseguiu nos anos 2000 com artistas como Pitty, CPM 22 e NX Zero.</p>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Década de 1950</div>
+                        <p>Primeiras adaptações do rock internacional no Brasil</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Década de 1960</div>
+                        <p>Surgimento da Jovem Guarda e da Tropicália</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Década de 1980</div>
+                        <p>Explosão do BRock com Legião Urbana, Titãs e Paralamas</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Década de 1990</div>
+                        <p>Diversificação com Sepultura, Raimundos e Skank</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Anos 2000</div>
+                        <p>Consolidação com Pitty, CPM 22 e NX Zero</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Abordagem Sociopolítica -->
+        <section id="abordagem">
+            <div class="section-header">
+                <h2>Abordagem Sociopolítica e Cultural</h2>
+                <p>Como o rock brasileiro se tornou uma ferramenta de expressão e contestação</p>
+            </div>
+
+            <p>O rock brasileiro, desde suas origens, sempre se destacou por sua capacidade de dialogar com o contexto
+                político e social do país. Essa relação de proximidade entre o gênero musical e a política é evidente na
+                maneira como as letras de rock frequentemente abordam temas que refletem as inquietações e aspirações de
+                diferentes gerações.</p>
+
+            <div class="bands-grid">
+                <div class="band-card">
+                    <div class="band-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    </div>
+                    <div class="band-content">
+                        <h3>Legião Urbana</h3>
+                        <p>Voz da geração pós-ditadura com letras profundas de Renato Russo</p>
+                    </div>
+                </div>
+                <div class="band-card">
+                    <div class="band-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    </div>
+                    <div class="band-content">
+                        <h3>Titãs</h3>
+                        <p>Críticas sociais afiadas no álbum "Cabeça Dinossauro"</p>
+                    </div>
+                </div>
+                <div class="band-card">
+                    <div class="band-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1526281216101-ea7e5e0bf2d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    </div>
+                    <div class="band-content">
+                        <h3>Paralamas do Sucesso</h3>
+                        <p>Fusão de rock com ritmos brasileiros e letras inteligentes</p>
+                    </div>
+                </div>
+            </div>
+
+            <p>Nos anos 1980, em meio à abertura política e ao fim do regime militar, o rock brasileiro viveu um de seus
+                períodos mais férteis. Bandas como Legião Urbana, Titãs, Plebe Rude e Paralamas do Sucesso surgiram como
+                vozes de uma juventude que ansiava por liberdade e mudanças sociais.</p>
+
+            <div class="quote">
+                <p>Desde a ditadura militar até os dias atuais, o rock nacional tem sido uma poderosa ferramenta de
+                    expressão e contestação.</p>
+            </div>
+        </section>
+
+        <!-- Legado -->
+        <section id="legado">
+            <div class="section-header">
+                <h2>O Legado do Rock Brasileiro</h2>
+                <p>A herança cultural que continua a influenciar novas gerações</p>
+            </div>
+
+            <p>O legado do rock brasileiro constitui uma herança cultural e social de grande relevância, caracterizada
+                não apenas pela diversidade de estilos, mas também por suas letras ao mesmo tempo críticas e poéticas e
+                por seu poder de influenciar e definir gerações.</p>
+
+            <p>A década de 1980, frequentemente considerada sua "era de ouro", foi um período fundamental, marcado pelo
+                surgimento de bandas icônicas como Legião Urbana, Titãs e Os Paralamas do Sucesso, bem como por eventos
+                históricos como o Rock in Rio. Esse movimento foi essencial para forjar parte da identidade cultural do
+                país, alterando comportamentos e até mesmo a linguagem da juventude da época.</p>
+
+            <p>Sua chama permanece acesa hoje, seja por meio de novas gerações de músicos que carregam sua influência,
+                seja na memória afetiva do público.</p>
+        </section>
+
+        <!-- Influência -->
+        <section id="influencia">
+            <div class="section-header">
+                <h2>Influência Cultural e Social</h2>
+                <p>O impacto do rock brasileiro na sociedade e na cultura</p>
+            </div>
+
+            <ul class="styled-list">
+                <li><strong>Cultura e comportamento</strong>: O rock brasileiro ajudou a definir o comportamento, a moda
+                    e a linguagem de suas épocas, com ícones que se tornaram referências para a juventude.</li>
+                <li><strong>Voz da juventude</strong>: Bandas como o Legião Urbana e o Raimundos abordaram temas sociais
+                    e existenciais, como amor, política e questões de identidade, dando voz a uma geração.</li>
+                <li><strong>Identidade nacional</strong>: O gênero musical contribuiu para a construção da identidade
+                    cultural brasileira, misturando influências estrangeiras com elementos genuinamente nacionais.</li>
+                <li><strong>Resistência política</strong>: Durante a ditadura militar e após, o rock serviu como forma
+                    de protesto e expressão de ideias contrárias ao regime.</li>
+                <li><strong>Inovação musical</strong>: A fusão de ritmos brasileiros com o rock criou um som único que
+                    conquistou o mundo.</li>
+            </ul>
+        </section>
+    </div>
+
+    <p align="center">Agora vamos advinhar a banda que você mais gosta de <b>ROCK BRASILEIRO</b> ou a banda que você se
+        indentifica, aperte o botão abaixo para que seja exibido um formulário com algumas questões objetivas.</p>
+
+    <form action="/jogo" method=["POST"]>
+        <button
+            style="background-color: #FF0000; color: white; border: none; padding: 12px 24px; border-radius: 4px;">clique
+            aqui</button>
+    </form>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Rock Brasileiro</h3>
+                    <p>Um portal dedicado à história e legado do rock nacional, explorando sua importância cultural e
+                        social.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">t</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">yt</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#introducao">Introdução</a></li>
+                        <li><a href="#abordagem">Abordagem Sociopolítica</a></li>
+                        <li><a href="#legado">Legado</a></li>
+                        <li><a href="#influencia">Influência Cultural</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Bandas Icônicas</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Legião Urbana</a></li>
+                        <li><a href="#">Titãs</a></li>
+                        <li><a href="#">Paralamas do Sucesso</a></li>
+                        <li><a href="#">Barão Vermelho</a></li>
+                        <li><a href="#">Os Mutantes</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Rock Brasileiro - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efeito de scroll suave para os links de navegação
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animação de fade-in para elementos ao rolar a página
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('fade-in');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Executa uma vez ao carregar a página
+        fadeInOnScroll();
+    </script>
+</body>
+
+</html>

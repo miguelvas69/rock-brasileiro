@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - Sua Banda de Rock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .result-box {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 24px;
+        }
+        .banda-nome {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .respostas {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: left;
+            border-left: 4px solid #3498db;
+        }
+        .respostas h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .btn {
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background-color: #c0392b;
+            transform: scale(1.05);
+        }
+        .btn-voltar {
+            background-color: #3498db;
+        }
+        .btn-voltar:hover {
+            background-color: #2980b9;
+        }
+        .celebrate {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎸 Resultado do Questionário</h1>
+        
+        <div class="celebrate">🎵🎉</div>
+        
+        <div class="result-box">
+            <h2>Sua banda preferida é:</h2>
+            <div class="banda-nome">{{ banda }}</div>
+            <p>Parabéns! Esta banda combina perfeitamente com seu estilo musical!</p>
+        </div>
+
+        <div class="respostas">
+            <h3>📊 Suas respostas:</h3>
+            <p><strong>Década:</strong> 
+                {% if decada == 1 %}(1) 1987-1992
+                {% elif decada == 2 %}(2) 1982/1990
+                {% elif decada == 3 %}(3) 2000/2010
+                {% elif decada == 4 %}(4) Anos 1997-dias atuais
+                {% elif decada == 5 %}(5) Anos 1980/1990
+                {% endif %}
+            </p>
+            <p><strong>Som:</strong> 
+                {% if som == 1 %}(1) Rock alternativo com múltiplas facetas
+                {% elif som == 2 %}(2) Rock romântico
+                {% elif som == 3 %}(3) Rock alternativo/nu metal
+                {% elif som == 4 %}(4) Hardcore punk/crust punk
+                {% elif som == 5 %}(5) diverso
+                {% endif %}
+            </p>
+            <p><strong>Letra:</strong> 
+                {% if letra == 1 %}(1) Sátira social, comportamento humano
+                {% elif letra == 2 %}(2) Amor, paixão, cotidiano
+                {% elif letra == 3 %}(3) poesia lírica e filosófica
+                {% elif letra == 4 %}(4) Crítica social direta, violência urbana
+                {% elif letra == 5 %}(5) Relacionamentos, empoderamento
+                {% endif %}
+            </p>
+            <p><strong>Batida:</strong> 
+                {% if batida == 1 %}(1) Diversificada - do punk ao pop rock
+                {% elif batida == 2 %}(2) Groove marcante e dançante
+                {% elif batida == 3 %}(3) Intensas e catárticas
+                {% elif batida == 4 %}(4) simples no violão
+                {% elif batida == 5 %}(5) Extremamente rápidas e agressivas
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="botoes">
+            <a href="/jogo" class="btn">🔄 Fazer outro teste</a>
+            <a href="/" class="btn btn-voltar">🏠 Página inicial</a>
+        </div>
+    </div>
+</body>
+</html>
